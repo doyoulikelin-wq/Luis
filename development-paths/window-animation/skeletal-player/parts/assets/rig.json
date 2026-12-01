@@ -1,0 +1,694 @@
+{
+  "schema": "luis.apricot-parts.v2",
+  "size": [
+    948,
+    732
+  ],
+  "workingColorSpace": "sRGB",
+  "sourceSHA256": "019a652cde5f0170bfca603bab3a8cb55f9d03317a573919598f2c3028943223",
+  "interocular": 216.399,
+  "railY": 704,
+  "bones": [
+    {
+      "id": "root",
+      "parent": null,
+      "group": "stage",
+      "at": [
+        467.35,
+        704.0
+      ]
+    },
+    {
+      "id": "chest",
+      "parent": "root",
+      "group": "body",
+      "at": [
+        467.35,
+        692.13
+      ]
+    },
+    {
+      "id": "head",
+      "parent": "chest",
+      "group": "face",
+      "at": [
+        467.35,
+        659.67
+      ]
+    },
+    {
+      "id": "face",
+      "parent": "head",
+      "group": "face",
+      "at": [
+        467.35,
+        494.77
+      ]
+    },
+    {
+      "id": "jaw",
+      "parent": "face",
+      "group": "face",
+      "at": [
+        467.35,
+        656.43
+      ]
+    },
+    {
+      "id": "crown",
+      "parent": "head",
+      "group": "hair",
+      "at": [
+        467.35,
+        59.12
+      ]
+    },
+    {
+      "id": "fringe",
+      "parent": "crown",
+      "group": "hair",
+      "at": [
+        467.35,
+        397.39
+      ]
+    },
+    {
+      "id": "mouth",
+      "parent": "face",
+      "group": "mouth",
+      "at": [
+        469.5,
+        577.5
+      ]
+    },
+    {
+      "id": "lipMiddle",
+      "parent": "mouth",
+      "group": "mouth",
+      "at": [
+        469.5,
+        581.14
+      ]
+    },
+    {
+      "id": "lockRootLeft",
+      "parent": "crown",
+      "group": "hair",
+      "at": [
+        257.44,
+        343.29
+      ]
+    },
+    {
+      "id": "lockTipLeft",
+      "parent": "lockRootLeft",
+      "group": "hair",
+      "at": [
+        250.95,
+        546.7
+      ]
+    },
+    {
+      "id": "cheekUpperLeft",
+      "parent": "face",
+      "group": "face",
+      "at": [
+        341.84,
+        515.32
+      ],
+      "tissue": {
+        "radius": [
+          0.235,
+          0.155
+        ],
+        "inward": [
+          0.995,
+          -0.1
+        ],
+        "chinShare": 0.06
+      }
+    },
+    {
+      "id": "cheekLeft",
+      "parent": "face",
+      "group": "face",
+      "at": [
+        328.85,
+        547.13
+      ],
+      "tissue": {
+        "radius": [
+          0.225,
+          0.18
+        ],
+        "inward": [
+          0.9798,
+          -0.2
+        ],
+        "chinShare": 0.24
+      }
+    },
+    {
+      "id": "cheekOuterLeft",
+      "parent": "face",
+      "group": "face",
+      "at": [
+        292.06,
+        552.54
+      ],
+      "tissue": {
+        "radius": [
+          0.185,
+          0.175
+        ],
+        "inward": [
+          0.9871,
+          -0.16
+        ],
+        "chinShare": 0.12
+      }
+    },
+    {
+      "id": "cheekInnerLeft",
+      "parent": "face",
+      "group": "face",
+      "at": [
+        388.36,
+        560.77
+      ],
+      "tissue": {
+        "radius": [
+          0.225,
+          0.175
+        ],
+        "inward": [
+          0.9732,
+          -0.23
+        ],
+        "chinShare": 0.28
+      }
+    },
+    {
+      "id": "cheekLowerLeft",
+      "parent": "face",
+      "group": "face",
+      "at": [
+        363.48,
+        598.64
+      ],
+      "tissue": {
+        "radius": [
+          0.23,
+          0.175
+        ],
+        "inward": [
+          0.8285,
+          -0.56
+        ],
+        "chinShare": 0.92
+      }
+    },
+    {
+      "id": "jawOuterLeft",
+      "parent": "jaw",
+      "group": "face",
+      "at": [
+        318.03,
+        597.48
+      ],
+      "tissue": {
+        "radius": [
+          0.205,
+          0.155
+        ],
+        "inward": [
+          0.6949,
+          -0.7191
+        ],
+        "chinShare": 0.64
+      }
+    },
+    {
+      "id": "jawInnerLeft",
+      "parent": "jaw",
+      "group": "face",
+      "at": [
+        392.69,
+        636.48
+      ],
+      "tissue": {
+        "radius": [
+          0.22,
+          0.145
+        ],
+        "inward": [
+          0.3537,
+          -0.9354
+        ],
+        "chinShare": 1.0
+      }
+    },
+    {
+      "id": "eyeLeft",
+      "parent": "head",
+      "group": "eyes",
+      "at": [
+        359.15,
+        464.71
+      ]
+    },
+    {
+      "id": "pupilLeft",
+      "parent": "eyeLeft",
+      "group": "eyes",
+      "at": [
+        359.15,
+        472.29
+      ]
+    },
+    {
+      "id": "lidLeft",
+      "parent": "eyeLeft",
+      "group": "eyes",
+      "at": [
+        359.15,
+        414.62
+      ]
+    },
+    {
+      "id": "lipLeft",
+      "parent": "mouth",
+      "group": "mouth",
+      "at": [
+        444.0,
+        577.5
+      ]
+    },
+    {
+      "id": "pinLeft",
+      "parent": "root",
+      "group": "hands",
+      "at": [
+        300.5,
+        716.98
+      ]
+    },
+    {
+      "id": "knuckleLeft",
+      "parent": "pinLeft",
+      "group": "hands",
+      "at": [
+        300.5,
+        675.4
+      ]
+    },
+    {
+      "id": "wristLeft",
+      "parent": "knuckleLeft",
+      "group": "hands",
+      "at": [
+        329.32,
+        657.8
+      ]
+    },
+    {
+      "id": "lockRootRight",
+      "parent": "crown",
+      "group": "hair",
+      "at": [
+        677.26,
+        343.29
+      ]
+    },
+    {
+      "id": "lockTipRight",
+      "parent": "lockRootRight",
+      "group": "hair",
+      "at": [
+        683.75,
+        546.7
+      ]
+    },
+    {
+      "id": "cheekUpperRight",
+      "parent": "face",
+      "group": "face",
+      "at": [
+        592.86,
+        515.32
+      ],
+      "tissue": {
+        "radius": [
+          0.235,
+          0.155
+        ],
+        "inward": [
+          -0.995,
+          -0.1
+        ],
+        "chinShare": 0.06
+      }
+    },
+    {
+      "id": "cheekRight",
+      "parent": "face",
+      "group": "face",
+      "at": [
+        605.84,
+        547.13
+      ],
+      "tissue": {
+        "radius": [
+          0.225,
+          0.18
+        ],
+        "inward": [
+          -0.9798,
+          -0.2
+        ],
+        "chinShare": 0.24
+      }
+    },
+    {
+      "id": "cheekOuterRight",
+      "parent": "face",
+      "group": "face",
+      "at": [
+        642.63,
+        552.54
+      ],
+      "tissue": {
+        "radius": [
+          0.185,
+          0.175
+        ],
+        "inward": [
+          -0.9871,
+          -0.16
+        ],
+        "chinShare": 0.12
+      }
+    },
+    {
+      "id": "cheekInnerRight",
+      "parent": "face",
+      "group": "face",
+      "at": [
+        546.33,
+        560.77
+      ],
+      "tissue": {
+        "radius": [
+          0.225,
+          0.175
+        ],
+        "inward": [
+          -0.9732,
+          -0.23
+        ],
+        "chinShare": 0.28
+      }
+    },
+    {
+      "id": "cheekLowerRight",
+      "parent": "face",
+      "group": "face",
+      "at": [
+        571.22,
+        598.64
+      ],
+      "tissue": {
+        "radius": [
+          0.23,
+          0.175
+        ],
+        "inward": [
+          -0.8285,
+          -0.56
+        ],
+        "chinShare": 0.92
+      }
+    },
+    {
+      "id": "jawOuterRight",
+      "parent": "jaw",
+      "group": "face",
+      "at": [
+        616.66,
+        589.48
+      ],
+      "tissue": {
+        "radius": [
+          0.205,
+          0.155
+        ],
+        "inward": [
+          -0.7501,
+          -0.6613
+        ],
+        "chinShare": 0.64
+      }
+    },
+    {
+      "id": "jawInnerRight",
+      "parent": "jaw",
+      "group": "face",
+      "at": [
+        542.01,
+        634.48
+      ],
+      "tissue": {
+        "radius": [
+          0.22,
+          0.145
+        ],
+        "inward": [
+          -0.3537,
+          -0.9354
+        ],
+        "chinShare": 1.0
+      }
+    },
+    {
+      "id": "eyeRight",
+      "parent": "head",
+      "group": "eyes",
+      "at": [
+        575.55,
+        464.23
+      ]
+    },
+    {
+      "id": "pupilRight",
+      "parent": "eyeRight",
+      "group": "eyes",
+      "at": [
+        575.55,
+        471.8
+      ]
+    },
+    {
+      "id": "lidRight",
+      "parent": "eyeRight",
+      "group": "eyes",
+      "at": [
+        575.55,
+        414.62
+      ]
+    },
+    {
+      "id": "lipRight",
+      "parent": "mouth",
+      "group": "mouth",
+      "at": [
+        495.0,
+        577.5
+      ]
+    },
+    {
+      "id": "pinRight",
+      "parent": "root",
+      "group": "hands",
+      "at": [
+        618.5,
+        716.98
+      ]
+    },
+    {
+      "id": "knuckleRight",
+      "parent": "pinRight",
+      "group": "hands",
+      "at": [
+        618.5,
+        675.4
+      ]
+    },
+    {
+      "id": "wristRight",
+      "parent": "knuckleRight",
+      "group": "hands",
+      "at": [
+        590.12,
+        657.8
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "id": "stage",
+      "group": "stage",
+      "rect": [
+        0,
+        0,
+        948,
+        732
+      ],
+      "file": "stage.png"
+    },
+    {
+      "id": "backHair",
+      "group": "hair",
+      "rect": [
+        56,
+        18,
+        870,
+        704
+      ],
+      "file": "backHair.png",
+      "soloFile": "backHair-visible.png"
+    },
+    {
+      "id": "torso",
+      "group": "body",
+      "rect": [
+        321,
+        616,
+        603,
+        726
+      ],
+      "file": "torso.png"
+    },
+    {
+      "id": "face",
+      "group": "face",
+      "rect": [
+        243,
+        184,
+        693,
+        669
+      ],
+      "file": "face.png"
+    },
+    {
+      "id": "whiteLeft",
+      "group": "eyes",
+      "rect": [
+        265,
+        399,
+        415,
+        511
+      ],
+      "file": "whiteLeft.png"
+    },
+    {
+      "id": "irisLeft",
+      "group": "eyes",
+      "rect": [
+        316,
+        417,
+        405,
+        508
+      ],
+      "file": "irisLeft.png"
+    },
+    {
+      "id": "whiteRight",
+      "group": "eyes",
+      "rect": [
+        521,
+        399,
+        663,
+        511
+      ],
+      "file": "whiteRight.png"
+    },
+    {
+      "id": "irisRight",
+      "group": "eyes",
+      "rect": [
+        532,
+        417,
+        620,
+        509
+      ],
+      "file": "irisRight.png"
+    },
+    {
+      "id": "mouth",
+      "group": "mouth",
+      "rect": [
+        442,
+        571,
+        497,
+        584
+      ],
+      "file": "mouth.png"
+    },
+    {
+      "id": "frontHair",
+      "group": "hair",
+      "rect": [
+        56,
+        18,
+        870,
+        558
+      ],
+      "file": "frontHair.png"
+    },
+    {
+      "id": "lashLeft",
+      "group": "eyes",
+      "rect": [
+        251,
+        401,
+        413,
+        479
+      ],
+      "file": "lashLeft.png"
+    },
+    {
+      "id": "lashRight",
+      "group": "eyes",
+      "rect": [
+        523,
+        401,
+        685,
+        481
+      ],
+      "file": "lashRight.png"
+    },
+    {
+      "id": "handLeft",
+      "group": "hands",
+      "rect": [
+        235,
+        649,
+        366,
+        732
+      ],
+      "file": "handLeft.png"
+    },
+    {
+      "id": "handRight",
+      "group": "hands",
+      "rect": [
+        554,
+        649,
+        683,
+        732
+      ],
+      "file": "handRight.png"
+    }
+  ],
+  "neutralRGBMaxError": 0
+}

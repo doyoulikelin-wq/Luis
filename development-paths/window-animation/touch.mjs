@@ -150,7 +150,7 @@ export function bindWindowTouch(surface, model, notify) {
     if (e.button !== 0 || (!e.isPrimary && !firstAfterReturn)) return;
     if (owner?.captured && !surface.hasPointerCapture(owner.id)) finish();
     const now = performance.now();
-    if (!model.down(e.pointerId,e.clientX,e.clientY,surface.getBoundingClientRect(),now)) return;
+    if (!model.down(e.pointerId,e.clientX,e.clientY,surface.getBoundingClientRect(),now,e)) return;
     owner = {id:e.pointerId, type:e.pointerType, x:e.clientX, y:e.clientY, captured:false, lastAt:now};
     try {
       surface.setPointerCapture(e.pointerId);
@@ -170,9 +170,9 @@ export function bindWindowTouch(surface, model, notify) {
       // difference within this batch, bounded by the last input and dispatch time.
       const age = e.timeStamp - p.timeStamp;
       if (Number.isFinite(age) && age >= 0) owner.lastAt = Math.max(owner.lastAt, now - age);
-      model.move(owner.id,p.clientX,p.clientY,owner.lastAt);
+      model.move(owner.id,p.clientX,p.clientY,owner.lastAt,p);
     }
-    model.move(owner.id,e.clientX,e.clientY,now);
+    model.move(owner.id,e.clientX,e.clientY,now,e);
     owner.lastAt = now;
     notify();
   }, {signal});

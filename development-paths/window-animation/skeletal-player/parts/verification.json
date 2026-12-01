@@ -1,0 +1,55 @@
+{
+  "sourceSHA256": "019a652cde5f0170bfca603bab3a8cb55f9d03317a573919598f2c3028943223",
+  "size": [
+    948,
+    732
+  ],
+  "layers": 14,
+  "joints": 41,
+  "neutralPlateRGBMaxError": 0,
+  "sampleIntervalMs": 40,
+  "actions": {
+    "head": {
+      "samples": 71,
+      "minSignedTriangleAreaRatio": 0.6635,
+      "maxFingerPivotDriftPx": 0,
+      "maxAnchoredHandVertexDriftPx": 0,
+      "maxEndVertexDriftPx": 0,
+      "maxJointDisplacementBeyondParentPx": {
+        "hair": 18.0633,
+        "face": 2.7543,
+        "eyes": 3.4625,
+        "mouth": 5.3578,
+        "hands": 2.7373
+      }
+    },
+    "left": {
+      "samples": 71,
+      "minSignedTriangleAreaRatio": 0.3978,
+      "maxFingerPivotDriftPx": 0,
+      "maxAnchoredHandVertexDriftPx": 0,
+      "maxEndVertexDriftPx": 0,
+      "maxJointDisplacementBeyondParentPx": {
+        "hair": 12.8553,
+        "face": 31.7299,
+        "eyes": 3.593,
+        "mouth": 7.7482,
+        "hands": 4.8966
+      }
+    },
+    "right": {
+      "samples": 71,
+      "minSignedTriangleAreaRatio": 0.3674,
+      "maxFingerPivotDriftPx": 0,
+      "maxAnchoredHandVertexDriftPx": 0,
+      "maxEndVertexDriftPx": 0,
+      "maxJointDisplacementBeyondParentPx": {
+        "hair": 12.8553,
+        "face": 31.7331,
+        "eyes": 3.575,
+        "mouth": 7.7482,
+        "hands": 4.8966
+      }
+    }
+  }
+}

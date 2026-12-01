@@ -45,6 +45,12 @@
         "delivery": "交可试摸的网页、合成与两个独立图层的同帧图、分层前后的原速录像、骨架解剖录像、代码和实测。点暂停，可在同一帧检查鬓发边缘与皮肤补底。打开「触区」可查看本体和屏幕边缘的起手范围。iOS 宿主将同一份播放器与角色资源随 App 打包，WKWebView 离线加载。已在 iPhone 17 Pro 模拟器安装启动，系统触摸分别验证摸头、揉左脸与揉右脸的按压、拖动及回位，再切换三个图层视图。 制作手册交付每层的遮挡与补色方法、发根与发梢的受力范围、两侧颊垫和眼睑的归属，以及必须固定的手窗接触点。换角色时重新标注，并用同一帧的透明发、脸和完整画面复查。 提供可亲手操作的 VTuber 模式及 11.6 秒同轨原速影片。关闭时保持已验触摸模式，开启后长按也会呼吸、眨眼。此模式使用原有自研骨骼，语音模型及 Unity/Cubism 引擎不参与运行。 复现了角色时钟 1520 ms 手动开关时一帧闭眼或睁眼。活动中显式切换改为从上次提交的表演参数做 84 ms 过渡，暂停和前后台切换保留实际绘制时间。八类旧跳变在事件同刻的画布测试首帧均保持原样，另验四个恢复工况。见眼部实帧与代码。"
       },
       {
+        "title": "04C 分部位拆图与重新绑定",
+        "status": "杏栗五组部位、14 张图层和 41 个关节可交互，摸头会压低并展宽头发，揉脸会分别牵动双眼",
+        "method": "输入杏栗 948 × 732 趴窗原图。从双虹膜与窗沿估计尺度，按颜色及连通区域拆出头发、脸庞、眼睛、嘴和双手并补齐遮挡。参照白绿区域示意，以双眼中点为轴对称划区。白框覆盖上部发顶，两侧绿框从外眼角延至下颌，耳旁鬓发把接触传给同侧脸颊。起手取左右共有的可见头面轮廓，下巴中央另设小椭圆。摸头时以刘海下缘为压缩支点，两鬓向外展开。沿下颌轮廓布置两侧软组织控制点，从鼠标按住时长或笔压读取力度，再用向内推力和切向滑动驱动蒙皮。网格直接采样原画贴图，两眼分别按触点距离和同处蒙皮深度响应。浏览器在左右揉脸的同一姿势比较接触深度对画面颜色的影响，结果见 browser-results.json 的 depthOnlyRGB。下巴尖刚性绑定，中央受力传给两侧下颊。",
+        "delivery": "交透明图层、骨架、原图对照、三个示范动作、连续揉脸的鼠标实录和 touch-zones.png 判定区截图。verify-zones.mjs 在桌面与窄屏各检查 40 次按下。2,747 对采样点的起手边界镜像一致，1,144 个左右揉脸区采样均带动同侧软组织。每侧七个软组织关节。1,539 组受力取样中眼部收缩峰值约 23%，均在各触点原有上限内。受力取样与 280 帧连续往返均无面部三角形翻转。中央下巴局部位移低于 0.001 像素，两侧下颊抬高约 6.7 像素。浏览器画面中按住发顶会下移 35 像素、总宽增加 26 像素。分部位播放器同目录的 face-contact-results.json 和 record-face.mjs 可复核。其他角色、实体压感设备和主观手感待复核。"
+      },
+      {
         "title": "04D 从蓝鲸三视图制作全身 VTuber",
         "status": "正面全身舞台可在网页与 iOS 模拟器试用",
         "method": "参照三视图的正面重绘透明母版，再从同一母版生成闭眼、开口稿，按局部框配准并独立取样。按原图的呆毛、双眼、下巴、腰线、裙缘、鞋口和鞋底校准头身比例。头部、发梢、袖口与裙摆受到不同权重的驱动。使用 ZerolanProtocol 1.1 的 play_speech 消息播放随包中文问候，按音频振幅驱动开口，本地音频沿用同一入口。",
@@ -74,6 +80,7 @@
       {"label": "第 04D 步 · 蓝鲸鞠躬、眨眼、说话的有声实录", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/fullbody-vtuber/benchmark/demo.mp4"},
       {"label": "第 04D 步 · 角色制作、协议与两端实测", "url": "https://github.com/doyoulikelin-wq/Luis/tree/main/development-paths/fullbody-vtuber"},
       {"label": "打开完整动画路线图", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/route/"},
+      {"label": "第 04C 步 · 杏栗分部位绑定与鼠标互动的一次性制作提示词", "url": "https://github.com/doyoulikelin-wq/Luis/blob/main/.agents/skills/rig-apricot-portrait/SKILL.md"},
       {"label": "第 04C 步 · 直接摸头揉脸的 2D 骨骼播放器", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/"},
       {"label": "第 04C 步 · iOS 离线 App、Xcode 工程和模拟器运行方法", "url": "https://github.com/doyoulikelin-wq/Luis/tree/main/development-paths/window-animation/ios-player"},
       {"label": "第 04C 步 · iPhone 模拟器上的实际互动录像", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/ios-player/demo.mp4"},

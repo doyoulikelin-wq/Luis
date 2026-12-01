@@ -6,7 +6,7 @@ const step = u => u * u * u * (10 - 15 * u + 6 * u * u);
 const slope = u => 30 * u * u * (1 - u) * (1 - u);
 const fraction = (elapsed, span) => Math.max(0, Math.min(1, elapsed / span));
 
-class TissueResponse {
+export class TissueResponse {
   constructor(span, releaseBias) {
     this.span = span;
     this.releaseBias = releaseBias;

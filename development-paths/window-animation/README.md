@@ -2,6 +2,8 @@
 
 杏栗的视线按头顶及左右脸三处压姿分配。同一侧换方向揉时，上身跟随幅度会变，视线目标保持相同。复审核对了这条控制链、换模式时的补间，以及单双眼可观测性。[技术细节与冻结门限复算](skeletal-player/benchmark/vtuber/review.md) · [眼部实帧](skeletal-player/benchmark/vtuber/switch-eyes.png) · [两舞台 iOS 复测](ios-player/diagnostics/vtuber/review-run/README.md)
 
+杏栗的分部位版本从 948 × 732 的趴窗附件提取发、脸、眼、嘴和双手。摸头的起手区收在画面上方约 43% 以内，按住头顶时，头发以刘海下缘为支点压低并向两边展开。两侧从外眼角到下颌的揉脸区以双眼中点镜像。按住脸颊或耳旁鬓发，可以沿下颌连续揉到另一边，皮肤、腮红和原画阴影随网格一起移动。每只眼睛按触点距离、压力和实际蒙皮凹陷深度独立收拢，下巴中央保持形状并带动下颊。1,539 个面部受力姿势均在原有眼部收缩幅度内。桌面与窄屏浏览器检查了触区、留白与拖动，并从画布核对了两侧鬓发按下时同侧虹膜的变化。[直接上手](skeletal-player/parts/index.html) · [判定区截图](skeletal-player/parts/touch-zones.png) · [鼠标实录](skeletal-player/parts/face-sweep.mp4) · [复现方法](skeletal-player/README.md#从一张原图分部位绑定)
+
 参考图进入制作工单，动画师或模型按工位交件。角色被按住时在本地连续变形，听到用户开口或设备晃动时从触达前的画面接一段短片。蓝发角色提供两个实际编码的短片，栗发角色杏栗提供可独立检查的 18 层触摸资产。六个模型位置均为 `null`。
 
 [试摸角色并看触区](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/demo.html) · [在同一画布试晃动与语音续片](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/continuation.html) · [示例角色清单](example/character.json) · [模型工位定义与原始出处](models.json)
