@@ -1,0 +1,333 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport": [
+    1200,
+    880
+  ],
+  "sourcePx": [
+    948,
+    732
+  ],
+  "durationMs": 12000,
+  "fps": 25,
+  "frames": 300,
+  "distinctPresentedTimes": 250,
+  "fixedBandMaxChangedPixels": 0,
+  "opaqueHandTexels": 16114,
+  "maxChangedHandTexels": 0,
+  "closedSamplesMs": [
+    [
+      2944,
+      2992
+    ],
+    [
+      7168,
+      7216,
+      7216
+    ],
+    [
+      9856,
+      9856
+    ]
+  ],
+  "exactPoses": {
+    "halfBlinks": [
+      {
+        "t": 2910,
+        "irisPixels": [
+          3189,
+          2887
+        ],
+        "aboveLash": [
+          {
+            "columns": 57,
+            "leakingColumns": 0,
+            "irisPixels": 0
+          },
+          {
+            "columns": 57,
+            "leakingColumns": 0,
+            "irisPixels": 0
+          }
+        ]
+      },
+      {
+        "t": 3045,
+        "irisPixels": [
+          2842,
+          2608
+        ],
+        "aboveLash": [
+          {
+            "columns": 57,
+            "leakingColumns": 0,
+            "irisPixels": 0
+          },
+          {
+            "columns": 57,
+            "leakingColumns": 0,
+            "irisPixels": 0
+          }
+        ]
+      }
+    ],
+    "fullBlink": {
+      "t": 2970,
+      "irisPixels": [
+        0,
+        0
+      ],
+      "scleraPixels": [
+        5,
+        2
+      ],
+      "oldUpperLash": [
+        {
+          "source": 672,
+          "residual": 0
+        },
+        {
+          "source": 667,
+          "residual": 0
+        }
+      ]
+    },
+    "doubleBlink": [
+      {
+        "t": 12840,
+        "irisPixels": [
+          0,
+          0
+        ]
+      },
+      {
+        "t": 13000,
+        "irisPixels": [
+          3891,
+          3628
+        ]
+      },
+      {
+        "t": 13170,
+        "irisPixels": [
+          0,
+          0
+        ]
+      }
+    ],
+    "secondLook": {
+      "t": 18550,
+      "registeredIrisShiftPx": [
+        [
+          4.95,
+          -0.97
+        ],
+        [
+          5.5,
+          2.02
+        ]
+      ]
+    },
+    "seams": [
+      {
+        "t": 16800,
+        "comparedIntervalMs": 2,
+        "changed": 6020,
+        "max": 2,
+        "mean": 0.00437
+      },
+      {
+        "t": 33600,
+        "comparedIntervalMs": 2,
+        "changed": 6020,
+        "max": 2,
+        "mean": 0.00437
+      }
+    ]
+  },
+  "neutral": {
+    "eyes": [
+      {
+        "iris": 3725,
+        "white": 1722,
+        "x": 358.61342281879195,
+        "y": 465.05771812080536
+      },
+      {
+        "iris": 3717,
+        "white": 1696,
+        "x": 575.8253968253969,
+        "y": 464.22437449556094
+      }
+    ],
+    "upperLash": [
+      {
+        "source": 672,
+        "residual": 672
+      },
+      {
+        "source": 667,
+        "residual": 667
+      }
+    ]
+  },
+  "moments": {
+    "left": {
+      "elapsedMs": 1696,
+      "irisPixels": [
+        4029,
+        3537
+      ],
+      "scleraPixels": [
+        1528,
+        1745
+      ],
+      "noseShiftPx": [
+        -4,
+        -1
+      ],
+      "registeredIrisShiftPx": [
+        [
+          -7.21,
+          1.81
+        ],
+        [
+          -7.37,
+          -1.68
+        ]
+      ],
+      "oldUpperLash": [
+        {
+          "source": 672,
+          "residual": 572
+        },
+        {
+          "source": 667,
+          "residual": 639
+        }
+      ]
+    },
+    "blink": {
+      "elapsedMs": 2992,
+      "irisPixels": [
+        0,
+        0
+      ],
+      "scleraPixels": [
+        5,
+        2
+      ],
+      "noseShiftPx": [
+        -4,
+        3
+      ],
+      "registeredIrisShiftPx": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "oldUpperLash": [
+        {
+          "source": 672,
+          "residual": 0
+        },
+        {
+          "source": 667,
+          "residual": 0
+        }
+      ]
+    },
+    "right": {
+      "elapsedMs": 6400,
+      "irisPixels": [
+        3470,
+        3981
+      ],
+      "scleraPixels": [
+        1780,
+        1513
+      ],
+      "noseShiftPx": [
+        5,
+        0
+      ],
+      "registeredIrisShiftPx": [
+        [
+          6.82,
+          -1.85
+        ],
+        [
+          7.22,
+          1.97
+        ]
+      ],
+      "oldUpperLash": [
+        {
+          "source": 672,
+          "residual": 635
+        },
+        {
+          "source": 667,
+          "residual": 541
+        }
+      ]
+    },
+    "down": {
+      "elapsedMs": 11008,
+      "irisPixels": [
+        3702,
+        3718
+      ],
+      "scleraPixels": [
+        1578,
+        1549
+      ],
+      "noseShiftPx": [
+        0,
+        4
+      ],
+      "registeredIrisShiftPx": [
+        [
+          0.69,
+          4.17
+        ],
+        [
+          0.49,
+          4.36
+        ]
+      ],
+      "oldUpperLash": [
+        {
+          "source": 672,
+          "residual": 641
+        },
+        {
+          "source": 667,
+          "residual": 617
+        }
+      ]
+    }
+  },
+  "contactFromClosedEyes": {
+    "firstFrameMeanRGBAError": 0.59676,
+    "settledMeanRGBAError": 10.0439,
+    "firstFrameIrisPixels": [
+      104,
+      91
+    ]
+  },
+  "stablePixels": {
+    "heldForMs": 2000,
+    "neutralAfterReleaseMs": 290,
+    "pausedForMs": 3400,
+    "reducedMotionForMs": 3200,
+    "disabledForMs": 3000
+  },
+  "idleResumedAfterRelease": true,
+  "idleResumedAfterDemo": true
+}

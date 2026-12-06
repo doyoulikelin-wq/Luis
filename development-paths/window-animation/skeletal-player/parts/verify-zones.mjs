@@ -25,6 +25,7 @@ try {
     await page.goto(url);
     const stage = page.locator('.stage[data-ready=true]');
     await stage.waitFor();
+    await page.locator('#idle').uncheck();
     if (width === 1200) {
       await page.getByLabel('显示判定区').check();
       assert(await page.locator('#zone-key').isVisible());

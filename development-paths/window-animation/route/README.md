@@ -25,7 +25,9 @@ flowchart TD
     V --> P
 ```
 
-04C2 从杏栗 948 × 732 的趴窗原图拆出 14 张图层，绑定 41 个关节。桌面和窄屏浏览器各检查了 40 次鼠标按下，并回放从左颊经下巴揉到右颊的手势。原图、拆层与重建命令可在制作步骤中核对。实体压感设备与真人手感仍待验证。[04C2 制作步骤](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/route/#step-04C2) · [在线试玩](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/parts/index.html) · [连续揉脸实录](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/parts/face-sweep.mp4) · [面部受力基准](../skeletal-player/parts/face-contact-results.json)
+04C2 从杏栗 948 × 732 的趴窗原图拆出 14 张图层，绑定 41 个关节。待机时双眼先看向窗边，头和鬓发随后跟上。按下打断当前动作，松手回位后再开始待机。[待机原速录像](../skeletal-player/parts/idle.mp4) · [眨眼、视线与触摸接手验收](../skeletal-player/parts/idle-results.json)
+
+桌面和窄屏浏览器各检查了 40 次鼠标按下，并回放从左颊经下巴揉到右颊的手势。原图、拆层与重建命令可在制作步骤中核对。实体压感设备与真人手感仍待验证。[04C2 制作步骤](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/route/#step-04C2) · [在线试玩](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/parts/index.html) · [连续揉脸实录](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/parts/face-sweep.mp4) · [面部受力基准](../skeletal-player/parts/face-contact-results.json)
 
 杏栗增加了可选的 VTuber 表现。按住头顶时视线上移，揉脸时看向受触的一侧；静息和长按时胸肩仍会呼吸，发梢稍后跟随。闭眼沿本角色的睫毛和肤色绘制。[试摸杏栗](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/?vtuber=on) · [看同手势原速对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/benchmark/vtuber/) · [制作方法和复测](../skeletal-player/benchmark/vtuber/README.md)
 

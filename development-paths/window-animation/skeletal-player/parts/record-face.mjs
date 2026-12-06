@@ -127,6 +127,8 @@ try {
   await page.goto(url);
   const stage = page.locator('.stage[data-ready=true]');
   await stage.waitFor();
+  await page.locator('#idle').uncheck();
+  await stage.scrollIntoViewIfNeeded();
   const box = await stage.boundingBox();
   // Image decoding and the initial WebGL presentation need the real browser
   // compositor. Freeze only the gesture clock once the interactive surface is ready.

@@ -23,6 +23,7 @@ try {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(url);
   await page.locator('.stage[data-ready=true]').waitFor();
+  await page.locator('#idle').uncheck();
   // Normal controls must preserve the chosen frame when switching material or skeleton.
   await page.locator('button[data-action=left]').click();
   await page.locator('#time').evaluate((s) => {

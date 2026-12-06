@@ -8,6 +8,10 @@
 
 当前生产后端优先使用 WebGL 2 做逐像素蒙皮与重采样，就绪前预热真实绘制链，再显示静息图，保留 Canvas 2D 回退。旧版实录的三帧告警已对回原始时间戳。长按后慢揉左右脸，去除触点后录屏首次可测形变由 551/583 ms 降至 235/235 ms。常规短手势三轮里 6/9 段仍在松手时触发时序告警。[短拖与慢拖的原速前后对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/ios-player/diagnostics/) · [逐帧归因与复现](diagnostics/README.md)
 
+## 杏栗分部位播放器
+
+从 App 首页点「用鼠标沿脸颊揉到下巴，查看分部位骨骼」进入 04C2。此页会从安装包加载待机动作，杏栗能自主眨眼、环顾和呼吸。模拟器 UI 测试从这个入口采样角色画面，检查默认会动、关闭「待机动作」后静止，重新开启后恢复。可在 Xcode 运行 `testPartsPortraitIdlesAndCanHoldStill`。[动作实现与实帧验收](../skeletal-player/README.md#从一张原图分部位绑定)
+
 ## VTuber 表现
 
 打开「VTuber 表现」可以让杏栗在静息与按稳后继续呼吸和眨眼，摸头或揉脸时改变注视方向。普通触摸和表现模式使用同一张母图。系统启用「减弱动态效果」时会关闭这层动作。[原生三部位录屏与复测](diagnostics/vtuber/README.md) · [理想时钟下的完整开关对照](../skeletal-player/benchmark/vtuber/README.md)
