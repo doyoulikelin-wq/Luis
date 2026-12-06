@@ -1,0 +1,100 @@
+{
+  "browser": "157.0.8103.79",
+  "fps": 25,
+  "durationMs": 8400,
+  "frames": 210,
+  "reference": {
+    "max": 2,
+    "changed": 41377,
+    "mean": 0.020999
+  },
+  "actions": {
+    "head": {
+      "peakRGB": {
+        "max": 244,
+        "changed": 435969,
+        "mean": 21.05734
+      },
+      "depthOnlyRGB": {
+        "max": 0,
+        "changed": 0,
+        "mean": 0
+      },
+      "atAndBelowSill": {
+        "max": 0,
+        "changed": 0,
+        "mean": 0
+      },
+      "endRGB": {
+        "max": 0,
+        "changed": 0,
+        "mean": 0
+      },
+      "soloViewChangedPixels": {
+        "hair": 285235,
+        "face": 216473,
+        "eyes": 95241,
+        "mouth": 50579,
+        "hands": 23099
+      }
+    },
+    "left": {
+      "peakRGB": {
+        "max": 250,
+        "changed": 429379,
+        "mean": 19.734339
+      },
+      "depthOnlyRGB": {
+        "max": 0,
+        "changed": 0,
+        "mean": 0
+      },
+      "atAndBelowSill": {
+        "max": 0,
+        "changed": 0,
+        "mean": 0
+      },
+      "endRGB": {
+        "max": 0,
+        "changed": 0,
+        "mean": 0
+      },
+      "soloViewChangedPixels": {
+        "hair": 278169,
+        "face": 224113,
+        "eyes": 96275,
+        "mouth": 45827,
+        "hands": 23787
+      }
+    },
+    "right": {
+      "peakRGB": {
+        "max": 240,
+        "changed": 428823,
+        "mean": 19.855342
+      },
+      "depthOnlyRGB": {
+        "max": 0,
+        "changed": 0,
+        "mean": 0
+      },
+      "atAndBelowSill": {
+        "max": 0,
+        "changed": 0,
+        "mean": 0
+      },
+      "endRGB": {
+        "max": 0,
+        "changed": 0,
+        "mean": 0
+      },
+      "soloViewChangedPixels": {
+        "hair": 277817,
+        "face": 223664,
+        "eyes": 96090,
+        "mouth": 45590,
+        "hands": 23496
+      }
+    }
+  }
+}

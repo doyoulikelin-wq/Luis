@@ -1,0 +1,166 @@
+{
+  "sourcePx": [
+    948,
+    732
+  ],
+  "eyeDistancePx": 216.399,
+  "facialPads": 14,
+  "startZones": {
+    "mirrorPairs": 2747,
+    "sampledCheekStarts": 1144,
+    "minStrongestSameSidePadIndentPx": 8.7943,
+    "restBoundsPx": {
+      "head": [
+        99.4717,
+        11.5122,
+        835.2283,
+        312.9907
+      ],
+      "left": [
+        77.8318,
+        434.1741,
+        354.8225,
+        671.5779
+      ],
+      "right": [
+        579.8775,
+        434.1741,
+        856.8682,
+        671.5779
+      ],
+      "chin": [
+        393.7743,
+        620.7242,
+        540.9257,
+        671.5779
+      ]
+    }
+  },
+  "stressPoses": 1539,
+  "movingContactSamples": 280,
+  "rigidChinVertices": 66,
+  "maxChinLocalDriftPx": 0,
+  "maxChinDepthPx": 0,
+  "minFaceTriangleAreaRatio": 0.415,
+  "peakPadStepAt60HzPx": 3.1343,
+  "upperCheekToJawDentTravelPx": 74.6584,
+  "upperToJawProbes": {
+    "cheekUpperLeft": {
+      "localXY": [
+        18.6631,
+        -2.3416
+      ],
+      "depthPx": -11.7484
+    },
+    "cheekOuterLeft": {
+      "localXY": [
+        20.1111,
+        -3.7155
+      ],
+      "depthPx": -12.8142
+    },
+    "jawOuterLeft": {
+      "localXY": [
+        14.3605,
+        -12.5713
+      ],
+      "depthPx": -12.0923,
+      "contourIndentPx": 19.7635
+    },
+    "jawInnerLeft": {
+      "localXY": [
+        0.7511,
+        -7.0938
+      ],
+      "depthPx": -2.8837,
+      "contourIndentPx": 6.9633
+    },
+    "jawInnerRight": {
+      "localXY": [
+        -0.7852,
+        -7.0722
+      ],
+      "depthPx": -2.885,
+      "contourIndentPx": 6.9584
+    },
+    "jawOuterRight": {
+      "localXY": [
+        -15.1773,
+        -10.8049
+      ],
+      "depthPx": -11.8485,
+      "contourIndentPx": 19.2251
+    },
+    "cheekOuterRight": {
+      "localXY": [
+        -19.7028,
+        -3.9447
+      ],
+      "depthPx": -12.6329
+    },
+    "cheekUpperRight": {
+      "localXY": [
+        -18.6267,
+        -2.3382
+      ],
+      "depthPx": -11.7259
+    }
+  },
+  "centralChinLowerCheeks": [
+    [
+      -2.4997,
+      -6.7179
+    ],
+    [
+      2.5161,
+      -6.762
+    ]
+  ],
+  "eyes": {
+    "closurePercentAtFullPressure": {
+      "Left": {
+        "upperNear": 19.7769,
+        "upperFar": 1.3113,
+        "jaw": 12.0435,
+        "chin": 0.6788,
+        "inward": 22.4859,
+        "outward": 17.0679
+      },
+      "Right": {
+        "upperNear": 19.7204,
+        "upperFar": 1.3108,
+        "jaw": 12.5875,
+        "chin": 0.6765,
+        "inward": 22.4196,
+        "outward": 17.0211
+      }
+    },
+    "peakClosurePercentAcrossStressPoses": 22.9697,
+    "previousMaxPercent": 27,
+    "mouseHoldMs": [
+      64,
+      112,
+      240
+    ],
+    "mouseClosurePercent": [
+      2.8617,
+      9.8884,
+      19.7769
+    ],
+    "stationaryPenPressure": [
+      0.2,
+      0.55,
+      0.9,
+      0.35,
+      0
+    ],
+    "stationaryPenClosurePercent": [
+      3.9554,
+      10.8773,
+      17.7992,
+      6.9219,
+      0
+    ]
+  },
+  "endIsRest": true
+}

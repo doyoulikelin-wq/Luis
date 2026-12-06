@@ -1,5 +1,36 @@
 # 杏栗的 2D 骨骼播放器
 
+## 从一张原图分部位绑定
+
+[用鼠标摸头、揉脸和摸下巴](parts/index.html) · [一次性制作提示词](../../../.agents/skills/rig-apricot-portrait/SKILL.md) · [播放器判定区截图](parts/touch-zones.png) · [连续揉过下颌的鼠标实录](parts/face-sweep.mp4) · [原图和透明部件对照](parts/parts-board.jpg) · [8.4 秒示范实录](parts/gestures.mp4)
+
+制作脚本以当前趴窗附件为唯一美术输入，用双虹膜间距确定图上尺度，从两侧背景定位窗沿，沿颜色、连通区域和镜像搜索范围找到脸、眼白、睫线、虹膜、嘴线与左右手。它把可见像素分配给 14 张有前后顺序的图层，从相邻颜色补齐发后皮肤、眼窝及后发。导出的静息图层按原序合成后，与转换到 sRGB 的原图逐像素一致。拆件适配的是正面、橄榄色双眼、暖色头发、双手扣窗的杏栗。换画风和遮挡方式时要复核像素归属与补绘。
+
+在播放器勾选「显示判定区」可查看鼠标的起手范围。静息时白框从原图纵坐标 12 到 313 像素，覆盖头顶和上半部头发。两侧绿框从 434 到 672 像素，覆盖外眼角、脸颊和耳旁鬓发。边界以双眼中点为轴镜像，随头部姿势移动。只有左右对应位置都落在可见角色头面部时才能起手，手指、窗沿和背景均留空。下巴中央的小绿圈允许单独起手，鼻嘴前的空区保持静息。从任一侧鬓发起手会把力度传给同侧脸颊，按住后可沿下颌滑过下巴到另一侧。桌面 1200 像素和窄屏 365 像素宽度各验证了 40 次鼠标按下，包含从暂停的示范姿势直接接手。
+
+当前共有 41 个关节。每侧脸的七个软组织控制点分布在上颊、颊中、内颊、外颊、下颊及下颌缘内外两处。下颌缘控制点沿原图墨线拟合，其向内法线取自附近轮廓。各点独立挂在脸骨或下颌骨上，邻点的蒙皮权重平滑重叠。鼠标按住后，播放器持续把触点换算到头部自身的坐标，拖动方向决定皮肤沿颌线滑动的分量。变形后的网格直接采样原画贴图，皮肤和腮红保留画里的明暗。触点用空心白圈和中心点标示。嘴角、鬓发和手背跟随当前一侧的受力，指腹保持扣住窗沿。
+
+摸头时，发顶绕刘海下缘纵向压缩，同时从发缝向两侧展宽，鬓发稍晚跟上。在浏览器原尺寸画布上，按住头顶后发顶下移 35 像素，发型总宽增加 26 像素。再向下拖 48 个原图像素，发顶从静息位置累计下移 44 像素，总宽增加 30 像素。[骨骼驱动](parts/motion.mjs) · [浏览器轮廓取样与录制](parts/record-face.mjs)
+
+揉脸时，两只眼睛各自读取触点到本眼的距离、压力，以及同处皮肤按蒙皮权重得到的凹陷深度。鼠标按下后约 0.22 秒逐渐加力，向内揉会压得更深，向外带则减弱。笔压变化即使停在同一像素也会传给眼睑。按住左上颊时，近侧眼睛在 64、112、240 毫秒分别收拢约 3%、10%、20%，远侧最终约 1.3%。同一处向内揉约 22.5%，向外约 17.1%。这些百分比按眼部骨骼相对静息眼高的缩短量计算，1,539 个姿势逐眼检查各自原有的上限。[眼部与凹陷测量](parts/face-contact-results.json)
+
+下巴中央的皮肤完全绑定到刚性下颌。轻按正中会让两侧下颊略向上、向外移，偏向一侧时该侧响应更大。骨骼视图中的下巴方点标示固定支点，面颊圆点之间的细线标示邻接关系。以头部为基准，测试中受保护的 66 个网格顶点局部位移低于 0.001 原图像素。正中按住时左右下颊取样点分别抬高约 6.7 和 6.8 像素。[接触与蒙皮](parts/face.mjs) · [连续拖动、下颌轮廓与固定区实测](parts/face-contact-results.json)
+
+以下命令从本目录运行。拆件使用 Python、NumPy、SciPy、OpenCV 和 Pillow。试玩、浏览器验证或录制前，在仓库根目录另开终端运行 `python serve.py`，默认端口为 8774。其他地址可通过环境变量 `LUIS_PARTS_URL` 指向分部位播放器。录制使用 Node、Playwright、Chromium 和 FFmpeg，可通过 `LUIS_PLAYWRIGHT_MODULE`、`LUIS_CHROME_PATH` 和 `FFMPEG` 指定工具位置。
+
+~~~sh
+python parts/build.py reference-skin/source.png parts/assets
+node parts/verify.mjs --write
+node parts/verify-face.mjs --write
+node parts/verify-zones.mjs --write
+node parts/record.mjs
+node parts/record-face.mjs
+~~~
+
+[三个动作的网格、指腹和局部位移](parts/verification.json) · [浏览器画面、回位与部位检查](parts/browser-results.json)
+
+## 直接触摸角色
+
 [打开可触摸的播放器](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/) · [看同帧角色与骨骼的对照录像](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/interaction.mp4) · [同一手势的两版原速对照](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/#comparison) · [动作实测](benchmark/README.md)
 
 鼠标或手指按住发顶，停住会保持压姿，滑动后能顺着发束摸头。两侧脸颊可以直接揉，也保留了从屏幕两边起手的方式。松开或被系统取消时，角色从当前姿势回位。打开「触区」可看起手矩形和角色本体的椭圆区域，打开「骨骼」可看受力关节与固定关节。动作列表有摸头、揉左脸、揉右脸三段各 2.4 秒的示范，可连播 7.2 秒、暂停或拖时间线；直接触摸角色会接管播放。

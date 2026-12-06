@@ -2,6 +2,8 @@
 
 [杏栗动作技术复审](development-paths/window-animation/skeletal-player/benchmark/vtuber/review.md)整理了五个 Zerolan 仓库的驱动链路、开关时单帧跳变的修复及模拟器原片重测，可直接查看[修前/修后眼部实帧](development-paths/window-animation/skeletal-player/benchmark/vtuber/switch-eyes.png)。
 
+杏栗的头发、脸庞、眼睛、嘴巴和双手从同一张趴窗图拆出。按住画中的脸颊可以沿下颌一路揉到另一侧，轻摸下巴中央会带动两边下颊。[鼠标互动播放器](development-paths/window-animation/skeletal-player/parts/index.html) · [一次性制作提示词](.agents/skills/rig-apricot-portrait/SKILL.md) · [连续揉脸与摸下巴实录](development-paths/window-animation/skeletal-player/parts/face-sweep.mp4)
+
 [在手机上打开蓝发角色小窗](https://doyoulikelin-wq.github.io/Luis/platform/web/window/) · 支持点按、长按、长按拖拽和滑动。按住黑窗后左右拖动，中途折回可观察视线和头部的跟随差异。
 
 [在线试玩蓝鲸女仆全身 VTuber](https://doyoulikelin-wq.github.io/Luis/development-paths/fullbody-vtuber/player/) · [看有声演示](https://doyoulikelin-wq.github.io/Luis/development-paths/fullbody-vtuber/benchmark/demo.mp4)。同一款「杏栗小窗」App 顶部可切换到全身舞台。蓝鲸会鞠躬、眨眼，也能跟随本地音频开口。[制作方法、角色资产与验收](development-paths/fullbody-vtuber/README.md)
@@ -33,10 +35,10 @@ Luis 从上半身虚拟角色小窗起步，现有上半身和全身两种运行
 
 ## 启动与复现
 
-在仓库根目录启动静态网页，浏览器打开 [本机预览](http://127.0.0.1:8774/platform/web/)。无需 API 密钥或安装前端依赖。
+在仓库根目录用 Python 3 启动静态网页，然后打开[角色小窗](http://127.0.0.1:8774/)或[角色动作工作台](http://127.0.0.1:8774/platform/web/)。启动脚本会为浏览器模块、WebP 图片和字体返回正确的媒体类型。无需 API 密钥或安装前端依赖。
 
 ```sh
-python3 -m http.server 8774 --bind 127.0.0.1
+python serve.py
 ```
 
 另开终端执行下列命令。网页导出的骨骼 JSON 可直接替换第二条命令的输入。合成动作消融需要可用的 Node 和 Python，运行方式见[实验说明](benchmark/experiments/README.md)。

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>杏栗 · 鼠标互动播放器</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="parts.css" />
+    <script type="module" src="player.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="../index.html">‹ 杏栗小窗</a>
+        <h1>和杏栗互动</h1>
+      </header>
+      <div class="bench">
+        <section aria-label="角色互动">
+          <p id="direct-help">
+            按住上方的头发摸头。从两侧脸颊或耳旁的鬓发按下可以揉脸，也可以沿下颌滑到另一侧。轻摸下巴中央会带动两颊。
+          </p>
+          <div
+            class="stage"
+            data-ready="false"
+            role="group"
+            aria-label="摸头与揉脸"
+            aria-describedby="direct-help"
+          >
+            <canvas id="paint" width="948" height="732" role="img" aria-label="杏栗分层动画"></canvas
+            ><canvas id="guides" width="948" height="732" aria-hidden="true"></canvas>
+          </div>
+          <div class="transport">
+            <button id="play" disabled>播放示范</button><label for="time" class="sr">示范进度</label
+            ><input type="range" id="time" min="0" max="8400" value="0" step="1" disabled /><output
+              id="clock"
+              >0.00 / 8.40 秒</output
+            >
+          </div>
+          <output id="status" role="status">正在读取角色图层…</output>
+        </section>
+        <aside>
+          <fieldset>
+            <legend>动作示范</legend>
+            <div class="options" id="clips">
+              <button data-action="all" aria-pressed="false">连播</button
+              ><button data-action="head" aria-pressed="false">摸头</button>
+              <button data-action="left" aria-pressed="false">揉左脸</button
+              ><button data-action="right" aria-pressed="false">揉右脸</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>查看部位</legend>
+            <div class="options" id="views">
+              <button data-view="all" aria-pressed="true">合成</button
+              ><button data-view="hair" aria-pressed="false">头发</button>
+              <button data-view="face" aria-pressed="false">脸庞</button
+              ><button data-view="eyes" aria-pressed="false">眼睛</button>
+              <button data-view="mouth" aria-pressed="false">嘴巴</button
+              ><button data-view="hands" aria-pressed="false">双手</button>
+            </div>
+          </fieldset>
+          <label class="check"><input id="bones" type="checkbox" />显示部位骨骼</label
+          ><label class="check"><input id="point" type="checkbox" checked />显示触点</label>
+          <label class="check"><input id="zones" type="checkbox" />显示判定区</label>
+          <p id="zone-key" hidden>在角色身上按下，白框摸头，两侧绿框揉脸，中央小绿圈摸下巴。</p>
+          <p>看动作示范时也可以直接上手。暂停后切换部位，可对照同一帧。左右以画面为准。</p>
+          <div class="links">
+            <a href="face-sweep.mp4">看连续揉脸与摸下巴的鼠标实录</a>
+            <a href="parts-board.jpg">查看原图与拆层图</a><a href="gestures.mp4">播放三段动作实录</a>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>
