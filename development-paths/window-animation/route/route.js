@@ -46,9 +46,9 @@ function showStep() {
   }
 }
 
-function renderSteps(steps) {
+function renderSteps({steps, sources}) {
   const rows = steps.map(step => {
-    const key = step.title.match(/^\s*(\d{2}[ABC]?)/)?.[1];
+    const key = step.title.match(/^\s*(\d{2}[A-Z]?\d*)\s/)?.[1];
     const details = document.createElement('details');
     if (key) details.id = 'step-'+key;
     details.open = key === '01';
@@ -60,9 +60,13 @@ function renderSteps(steps) {
     summary.append(title,status);
     const list = document.createElement('dl');
     list.append(element('dt','制作方法'),element('dd',step.method),element('dt','交付与验收'),element('dd',step.delivery));
-    if (materials[key]) {
+    const prefix = '第 '+key+' 步 · ';
+    const samples = materials[key] ?? sources
+      .filter(source => source.label.startsWith(prefix))
+      .map(source => [source.label.slice(prefix.length),source.url]);
+    if (samples.length) {
       const links = document.createElement('dd');
-      for (const [label,url] of materials[key]) {
+      for (const [label,url] of samples) {
         const link = element('a',label);
         link.href = url;
         links.append(link);
@@ -106,7 +110,7 @@ if (location.protocol === 'file:') {
     const target=document.getElementById(link.hash.slice(1));
     if (target) target.open=true;
   });
-  json('../../../lamd/roadmap/nodes/tech-back-visual.json').then(node => renderSteps(node.production.steps)).catch(error => {
+  json('../../../lamd/roadmap/nodes/tech-back-visual.json').then(node => renderSteps(node.production)).catch(error => {
     stepsView.textContent = '制作步骤载入失败。请刷新页面，或使用页首的后端技术路线入口。 '+error.message;
   });
   json('../examples/apricot/character.json').then(drawZones).catch(() => {

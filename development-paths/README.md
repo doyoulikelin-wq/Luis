@@ -2,7 +2,7 @@
 
 杏栗的 VTuber 路线已追到每帧实际写入的参数。复审提供 Unity 与桌面音频链路、同侧反向揉脸的控制量、双虹膜独立材质实验，以及原生录屏的四种配准。手动切换表现的瞬间跳变已修复。[逐项技术复审](window-animation/skeletal-player/benchmark/vtuber/review.md) · [新一批 24 段模拟器复测](window-animation/ios-player/diagnostics/vtuber/review-run/README.md)
 
-杏栗从单张趴窗图拆成五组部位。摸头从上半部头发起手，发顶会压低、两侧发束会展宽。左右揉脸区绕双眼中点镜像，从外眼角、脸颊或耳旁鬓发按下都能揉同侧脸。中央下巴可以单独轻摸。揉脸时每侧七个软组织控制点分担位移，脸颊沿用原画的光影，两只眼睛按各自离触点的距离和脸颊凹陷深度收拢。桌面和窄屏浏览器分别验证了 40 次按下，以及跨下巴拖动和松手回位。[直接试玩](window-animation/skeletal-player/parts/index.html) · [查看实际判定区](window-animation/skeletal-player/parts/touch-zones.png) · [制作与复现](window-animation/skeletal-player/README.md#从一张原图分部位绑定)
+杏栗从单张趴窗图拆成五组部位。摸头从上半部头发起手，发顶会压低、两侧发束会展宽。左右揉脸区绕双眼中点镜像，从外眼角、脸颊或耳旁鬓发按下都能揉同侧脸。中央下巴可以单独轻摸。揉脸时每侧七个软组织控制点分担位移，脸颊沿用原画的光影，两只眼睛按各自离触点的距离和脸颊凹陷深度收拢。桌面和窄屏浏览器分别验证了 40 次按下，以及跨下巴拖动和松手回位。[04C2 制作步骤](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/route/#step-04C2) · [在线试玩](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/parts/index.html) · [查看实际判定区](window-animation/skeletal-player/parts/touch-zones.png) · [制作与复现](window-animation/skeletal-player/README.md#从一张原图分部位绑定)
 
 Luis 首版在固定窗口里展示上半身角色。用户应能看到它待机、点头、挥手，开口时能打断它，也能与有同一性格和记忆的角色继续交谈。这里比较实现同一体验的三种方式。用户提到的「tribo」按 **Tripo AI / Tripo Studio** 调研，「固定首位帧」按固定首尾帧理解。
 
