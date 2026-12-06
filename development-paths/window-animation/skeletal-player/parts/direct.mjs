@@ -6,6 +6,7 @@ import { cheekTarget, faceLayout, faceRegion, siteAt } from './face.mjs';
 const travelX = 23 / 570;
 const travelY = 15 / 475;
 const releaseMs = 180;
+export const handoffMs = 105;
 const shearLimit = 0.19;
 
 function sensorPressure(event, previous) {
@@ -53,6 +54,19 @@ export class DirectGesture {
     }
   }
 
+  carryPose(displayed, now) {
+    if (!this.reducedMotion && displayed && displayed.phase !== '静息') {
+      this.previous = displayed;
+      this.handoffAt = now;
+    }
+  }
+
+  returnToRest(displayed, now) {
+    this.reset();
+    this.zone = '';
+    this.carryPose(displayed, now);
+  }
+
   command(x, y, pressure, at, restart) {
     this.lastEvent = Math.max(at, this.lastEvent);
     const target = [x * travelX, y * travelY, pressure];
@@ -72,10 +86,7 @@ export class DirectGesture {
   press(id, zone, point, slop, now, displayed, event) {
     if (this.contact || !zone) return false;
     this.reset();
-    if (!this.reducedMotion && displayed && displayed.phase !== '静息') {
-      this.previous = displayed;
-      this.handoffAt = now;
-    }
+    this.carryPose(displayed, now);
     this.zone = zone;
     this.kind = zone === 'head' ? 'head' : 'face';
     const site = siteAt(this.rig, point, displayed);
@@ -153,12 +164,14 @@ export class DirectGesture {
       drives.site = { u: cursor.value[0], v: cursor.value[1] };
       this.zone = faceRegion(faceLayout(this.rig), drives.site) ?? this.zone;
     }
-    const progress = this.previous ? Math.min(1, (now - this.handoffAt) / 105) : 1;
+    const progress = this.previous ? Math.max(0, Math.min(1, (now - this.handoffAt) / handoffMs)) : 1;
     if (progress >= 1) this.previous = null;
     moving ||= Boolean(this.previous);
     const blend = progress * progress * (3 - 2 * progress);
     const pose = poseFromDrives(this.rig, this.zone, drives, this.previous, blend);
-    pose.phase = this.contact ? (this.contact.dragging ? '拖动' : '按住') : moving ? '松手回位' : '静息';
+    if (this.contact) pose.phase = this.contact.dragging ? '拖动' : '按住';
+    else if (moving) pose.phase = this.zone ? '松手回位' : '回位';
+    else pose.phase = '静息';
     pose.pointer = this.contact?.point ?? null;
     return { pose, moving };
   }

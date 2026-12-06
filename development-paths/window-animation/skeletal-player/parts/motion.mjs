@@ -47,7 +47,7 @@ function affine(parent, x, y, dx, dy, angle, sx, sy) {
   ];
 }
 
-export function poseAt(rig, zone, ms) {
+export function poseAt(rig, zone, ms, previous = null, blend = 1) {
   const skin = gesture(zone, ms);
   const site = { u: (zone === 'right' ? 0.67 : -0.67) + 0.14 * skin.x, v: 0.385 - 0.1 * skin.y };
   const pose = poseFromDrives(rig, zone, {
@@ -58,7 +58,7 @@ export function poseAt(rig, zone, ms) {
     eyes: gesture(zone, ms, 25),
     lips: gesture(zone, ms, 60),
     grip: gesture(zone, ms, 72),
-  });
+  }, previous, blend);
   pose.phase = ms < 140 || ms >= 2620 ? '静息' : ms < 445 ? '按住' : ms < 2180 ? '拖动' : '松手回位';
   pose.pointer = null;
   if (ms >= 140 && ms < 2180) {
@@ -192,6 +192,11 @@ export function poseFromDrives(
     );
     set('wrist' + side, head ? 0.007 * grip.x : 0.012 * strength * grip.x, -0.011 * strength * grip.p);
   }
+  return poseFromLocals(rig, transforms, depths, 0, previous, blend);
+}
+
+// Idle and contact share the same bind frames and handoff, including the eyelid aperture.
+export function poseFromLocals(rig, transforms, depths, blink, previous = null, blend = 1, gazeOffset = [0, 0]) {
   const neutral = [1, 0, 0, 1, 0, 0],
     identity = [0, 0, 0, 1, 1],
     byId = new Map();
@@ -218,7 +223,11 @@ export function poseFromDrives(
     byId.set(bone.id, pose);
     return pose;
   });
-  return { bones, byId };
+  const closure = previous ? (previous.blink ?? 0) * (1 - blend) + blink * blend : blink;
+  if (previous?.gazeOffset) {
+    gazeOffset = gazeOffset.map((value, i) => previous.gazeOffset[i] * (1 - blend) + value * blend);
+  }
+  return { bones, byId, blink: closure, gazeOffset };
 }
 
 // Each material binds only to joints in its own chain. Weights are computed once in rest coordinates.

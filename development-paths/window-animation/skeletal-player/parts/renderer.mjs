@@ -24,6 +24,47 @@ function axis(lo, hi, spacing, extra = []) {
   return [...new Set([...values, ...extra.filter((x) => x > lo && x < hi)])].sort((a, b) => a - b);
 }
 
+// Trace the painted lash through the outer wing, crown and inner corner.
+// These coordinates are for the left eye at the reference interocular distance;
+// the right eye reflects about its own iris. The closed seam bows toward the cheek.
+const lashProfile = [
+  // x, centre of open lash, closed seam, lower extent of open aperture
+  [248, 438, 435, 453], [272, 446, 454, 464], [286, 444, 465, 480],
+  [299, 427, 470, 494], [317, 415, 477, 507], [337, 411, 482, 513],
+  [357, 411, 482, 514], [377, 416, 477, 511], [394, 425, 467, 506],
+  [407, 439, 452, 490], [416, 449, 449, 452],
+];
+
+function eyelidGeometry(rig, eye, x, y, right, band, offset = 0, vertex = null) {
+  const unit = rig.interocular / 216.399;
+  const refX = 359.15 + (right ? eye[0] - x : x - eye[0]) / unit;
+  const refY = 464.47 + (y - eye[1]) / unit;
+  let index = 1;
+  while (index < lashProfile.length - 1 && lashProfile[index][0] < refX) index++;
+  const a = lashProfile[index - 1], b = lashProfile[index];
+  const t = Math.max(0, Math.min(1, (refX - a[0]) / (b[0] - a[0])));
+  const lash = a[1] + (b[1] - a[1]) * t;
+  const closed = a[2] + (b[2] - a[2]) * t;
+  const lower = a[3] + (b[3] - a[3]) * t;
+  if (vertex) {
+    const fade = value => { const u = Math.min(1, Math.max(0, value)); return u * u * (3 - 2 * u); };
+    // The painted iris rim crosses all three eye plates. Slide them together in
+    // the aperture while pinning the corners, upper lash border and lower rim.
+    const u = (refX - 284) / 128;
+    const shared = fade(u / 0.24) * fade((1 - u) / 0.24)
+      * fade((refY - lash + 11) / 23) * fade((lower - refY + 4) / 18);
+    vertex.pupilWeight = vertex.influences.find(([id]) => id.startsWith('pupil'))?.[1] ?? 0;
+    vertex.gazeWeight = shared;
+  }
+  if (band) {
+    band[offset] = refY - lash;
+    band[offset + 1] = refY - (lower + 5);
+    band[offset + 2] = refY - closed;
+  }
+  // Keep the painted lash and wing as the ink tapers toward the closed seam.
+  return (closed - lash - 0.68 * (refY - lash)) * unit;
+}
+
 export function meshFor(rig, layer) {
   const [x0, y0, x1, y1] = layer.rect;
   const spacing =
@@ -39,10 +80,19 @@ export function meshFor(rig, layer) {
   const vertices = [],
     uv = [],
     triangles = [];
+  const right = layer.id.endsWith('Right');
+  const eye = layer.group === 'eyes' ? rig.bindPoints[right ? 'eyeRight' : 'eyeLeft'] : null;
+  const isLash = layer.id.startsWith('lash');
+  const blinkBand = [];
   for (const y of ys)
     for (const x of xs) {
       const influences = bindWeights(rig, layer, x, y).filter(([, w]) => w > 1e-8);
-      vertices.push({ x, y, influences });
+      const vertex = { x, y, influences };
+      if (eye) {
+        if (isLash) vertex.lidTravel = eyelidGeometry(rig, eye, x, y, right, null, 0, vertex);
+        else eyelidGeometry(rig, eye, x, y, right, blinkBand, blinkBand.length, vertex);
+      }
+      vertices.push(vertex);
       uv.push((x - x0) / (x1 - x0), (y - y0) / (y1 - y0));
     }
   for (let row = 1; row < ys.length; row++)
@@ -56,24 +106,39 @@ export function meshFor(rig, layer) {
   return {
     layer,
     vertices,
+    eyeId: eye ? (right ? 'eyeRight' : 'eyeLeft') : null,
     columns: xs.length,
     uv: new Float32Array(uv),
     triangles: new Uint16Array(triangles),
+    blinkBand: blinkBand.length ? new Float32Array(blinkBand) : null,
   };
 }
 
 export function skinMesh(mesh, pose, dest = new Float32Array(mesh.vertices.length * 2), depth) {
+  let gazeX = 0, gazeY = 0;
+  if (mesh.eyeId && pose.gazeOffset?.some(value => value !== 0)) {
+    const [gx, gy] = pose.gazeOffset;
+    const [a, b, c, d] = pose.byId.get(mesh.eyeId).skin;
+    gazeX = a * gx + c * gy;
+    gazeY = b * gx + d * gy;
+  }
   for (let i = 0; i < mesh.vertices.length; i++) {
-    const { x, y, influences } = mesh.vertices[i];
+    const { x, y, influences, lidTravel, gazeWeight, pupilWeight } = mesh.vertices[i];
+    const drawnY = lidTravel && pose.blink ? y + lidTravel * pose.blink : y;
     let px = 0,
       py = 0,
       pz = 0;
     for (const [id, w] of influences) {
       const bone = pose.byId.get(id);
       const [a, b, c, d, tx, ty] = bone.skin;
-      px += w * (a * x + c * y + tx);
-      py += w * (b * x + d * y + ty);
+      px += w * (a * x + c * drawnY + tx);
+      py += w * (b * x + d * drawnY + ty);
       if (depth) pz += w * (bone.depth ?? 0);
+    }
+    if (gazeX || gazeY) {
+      const weight = gazeWeight * (1 - (pose.blink ?? 0)) - pupilWeight;
+      px += weight * gazeX;
+      py += weight * gazeY;
     }
     dest[2 * i] = px;
     dest[2 * i + 1] = py;
@@ -124,12 +189,20 @@ function program(gl) {
     [
       gl.VERTEX_SHADER,
       `attribute vec2 point, uv;
+       attribute vec3 blinkBand;
        uniform vec4 camera;
+       uniform float blink;
+       varying vec2 aperture;
        varying vec2 tex;
        varying float worldY;
        void main() {
          vec2 p = (point - camera.xy) / camera.zw;
          gl_Position = vec4(2.0 * p.x - 1.0, 1.0 - 2.0 * p.y, 0, 1);
+         aperture = vec2(mix(blinkBand.x, blinkBand.z, blink),
+                         mix(blinkBand.y, blinkBand.z, blink * blink));
+         // Reveal the original antialiasing around the open lash without a first-frame cut.
+         float margin = 90.0 * (1.0 - smoothstep(0.0, 0.10, blink));
+         aperture += vec2(margin, -margin);
          tex = uv;
          worldY = point.y;
        }`,
@@ -139,10 +212,11 @@ function program(gl) {
       `precision highp float;
        uniform sampler2D plate;
        uniform float clipY;
+       varying vec2 aperture;
        varying vec2 tex;
        varying float worldY;
        void main() {
-         if (worldY >= clipY) discard;
+         if (worldY >= clipY || aperture.x < 0.0 || aperture.y > 0.0) discard;
          gl_FragColor = texture2D(plate, tex);
        }`,
     ],
@@ -195,9 +269,11 @@ export function createPlayer(canvas, rig, images, soloImages = {}) {
   const pipeline = program(gl);
   gl.useProgram(pipeline);
   const pointLoc = gl.getAttribLocation(pipeline, 'point'),
-    uvLoc = gl.getAttribLocation(pipeline, 'uv');
+    uvLoc = gl.getAttribLocation(pipeline, 'uv'),
+    bandLoc = gl.getAttribLocation(pipeline, 'blinkBand');
   const cameraLoc = gl.getUniformLocation(pipeline, 'camera'),
-    clipLoc = gl.getUniformLocation(pipeline, 'clipY');
+    clipLoc = gl.getUniformLocation(pipeline, 'clipY'),
+    blinkLoc = gl.getUniformLocation(pipeline, 'blink');
   function buffer(target, array, hint) {
     const id = gl.createBuffer();
     gl.bindBuffer(target, id);
@@ -226,6 +302,7 @@ export function createPlayer(canvas, rig, images, soloImages = {}) {
       xy,
       texture,
       soloTexture,
+      bandBuffer: mesh.blinkBand ? buffer(gl.ARRAY_BUFFER, mesh.blinkBand, gl.DYNAMIC_DRAW) : null,
       pointBuffer: buffer(gl.ARRAY_BUFFER, xy, gl.DYNAMIC_DRAW),
       uvBuffer: buffer(gl.ARRAY_BUFFER, mesh.uv, gl.STATIC_DRAW),
       indexBuffer: buffer(gl.ELEMENT_ARRAY_BUFFER, mesh.triangles, gl.STATIC_DRAW),
@@ -241,16 +318,40 @@ export function createPlayer(canvas, rig, images, soloImages = {}) {
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform4fv(cameraLoc, camera);
+    const blink = pose.blink ?? 0;
+    gl.uniform1f(blinkLoc, blink);
     for (const mesh of meshes) {
       const group = mesh.layer.group;
       if (view !== 'all' && group !== view) continue;
+      skinMesh(mesh, pose, mesh.xy);
+      if (blink >= 1 && mesh.bandBuffer) continue;
+      if (blink > 0 && mesh.bandBuffer) {
+        gl.enableVertexAttribArray(bandLoc);
+        gl.bindBuffer(gl.ARRAY_BUFFER, mesh.bandBuffer);
+        // A moving pupil passes beneath the same lid as the white. Evaluate its
+        // aperture at the drawn vertex in the eye frame, independently of iris UV.
+        const right = mesh.layer.id.endsWith('Right');
+        const eye = pose.byId.get(right ? 'eyeRight' : 'eyeLeft');
+        const [a, b, c, d, tx, ty] = eye.skin;
+        const det = a * d - b * c;
+        for (let i = 0; i < mesh.vertices.length; i++) {
+          const px = mesh.xy[2 * i] - tx, py = mesh.xy[2 * i + 1] - ty;
+          eyelidGeometry(rig, eye.at, (d * px - c * py) / det, (a * py - b * px) / det,
+                         right, mesh.blinkBand, 3 * i);
+        }
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, mesh.blinkBand);
+        gl.vertexAttribPointer(bandLoc, 3, gl.FLOAT, false, 0, 0);
+      } else {
+        gl.disableVertexAttribArray(bandLoc);
+        gl.vertexAttrib3f(bandLoc, 1, -1, 0);
+      }
       gl.uniform1f(
         clipLoc,
         view === 'all' && group !== 'stage' && group !== 'hands' ? rig.railY : rig.size[1] * 4,
       );
       gl.bindTexture(gl.TEXTURE_2D, view === 'all' ? mesh.texture : mesh.soloTexture);
       gl.bindBuffer(gl.ARRAY_BUFFER, mesh.pointBuffer);
-      gl.bufferSubData(gl.ARRAY_BUFFER, 0, skinMesh(mesh, pose, mesh.xy));
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, mesh.xy);
       gl.vertexAttribPointer(pointLoc, 2, gl.FLOAT, false, 0, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, mesh.uvBuffer);
       gl.vertexAttribPointer(uvLoc, 2, gl.FLOAT, false, 0, 0);

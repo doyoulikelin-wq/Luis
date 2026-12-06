@@ -2,7 +2,7 @@
 
 [杏栗动作技术复审](development-paths/window-animation/skeletal-player/benchmark/vtuber/review.md)整理了五个 Zerolan 仓库的驱动链路、开关时单帧跳变的修复及模拟器原片重测，可直接查看[修前/修后眼部实帧](development-paths/window-animation/skeletal-player/benchmark/vtuber/switch-eyes.png)。
 
-杏栗的头发、脸庞、眼睛、嘴巴和双手从同一张趴窗图拆出。按住画中的脸颊可以沿下颌一路揉到另一侧，轻摸下巴中央会带动两边下颊。[在线试摸杏栗](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/parts/index.html) · [04C2 制作步骤](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/route/#step-04C2) · [一次性制作提示词](.agents/skills/rig-apricot-portrait/SKILL.md) · [连续揉脸与摸下巴实录](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/parts/face-sweep.mp4)
+杏栗会趴在窗沿呼吸、眨眼，目光偶尔移向窗边，头和发梢慢半拍跟上。她的头发、脸庞、眼睛、嘴巴和双手从同一张趴窗图拆出。按住画中的脸颊可以沿下颌一路揉到另一侧，轻摸下巴中央会带动两边下颊。[在线试摸杏栗](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/parts/index.html) · [04C2 制作步骤](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/route/#step-04C2) · [一次性制作提示词](.agents/skills/rig-apricot-portrait/SKILL.md) · [连续揉脸与摸下巴实录](https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/parts/face-sweep.mp4)
 
 [在手机上打开蓝发角色小窗](https://doyoulikelin-wq.github.io/Luis/platform/web/window/) · 支持点按、长按、长按拖拽和滑动。按住黑窗后左右拖动，中途折回可观察视线和头部的跟随差异。
 

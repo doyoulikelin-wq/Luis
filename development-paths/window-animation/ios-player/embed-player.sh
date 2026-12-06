@@ -14,7 +14,7 @@ mkdir -p "$target_dir"
   --include='/skeletal-player/reaction-comparison.mp4' --include='/skeletal-player/reaction-poster.jpg' \
   --include='/skeletal-player/parts/' --include='/skeletal-player/parts/index.html' --include='/skeletal-player/parts/parts.css' \
   --include='/skeletal-player/parts/player.mjs' --include='/skeletal-player/parts/motion.mjs' --include='/skeletal-player/parts/renderer.mjs' \
-  --include='/skeletal-player/parts/direct.mjs' --include='/skeletal-player/parts/face.mjs' \
+  --include='/skeletal-player/parts/direct.mjs' --include='/skeletal-player/parts/face.mjs' --include='/skeletal-player/parts/idle.mjs' \
   --include='/skeletal-player/parts/assets/***' --include='/skeletal-player/parts/parts-board.jpg' --include='/skeletal-player/parts/gestures.mp4' \
   --include='/skeletal-player/parts/face-sweep.mp4' \
   --include='/skeletal-player/reference-skin/' --exclude='/skeletal-player/reference-skin/source.png' \

@@ -46,9 +46,9 @@
       },
       {
         "title": "04C2 杏栗分部位拆图与重新绑定",
-        "status": "杏栗五组部位、14 张图层和 41 个关节可交互，摸头会压低并展宽头发，揉脸会分别牵动双眼",
-        "method": "输入杏栗 948 × 732 趴窗原图。从双虹膜与窗沿估计尺度，按颜色及连通区域拆出头发、脸庞、眼睛、嘴和双手并补齐遮挡。参照白绿区域示意，以双眼中点为轴对称划区。白框覆盖上部发顶，两侧绿框从外眼角延至下颌，耳旁鬓发把接触传给同侧脸颊。起手取左右共有的可见头面轮廓，下巴中央另设小椭圆。摸头时以刘海下缘为压缩支点，两鬓向外展开。沿下颌轮廓布置两侧软组织控制点，从鼠标按住时长或笔压读取力度，再用向内推力和切向滑动驱动蒙皮。网格直接采样原画贴图，两眼分别按触点距离和同处蒙皮深度响应。浏览器在左右揉脸的同一姿势比较接触深度对画面颜色的影响，结果见 browser-results.json 的 depthOnlyRGB。下巴尖刚性绑定，中央受力传给两侧下颊。",
-        "delivery": "交透明图层、骨架、原图对照、三个示范动作、连续揉脸的鼠标实录和 touch-zones.png 判定区截图。verify-zones.mjs 在桌面与窄屏各检查 40 次按下。2,747 对采样点的起手边界镜像一致，1,144 个左右揉脸区采样均带动同侧软组织。每侧七个软组织关节。1,539 组受力取样中眼部收缩峰值约 23%，均在各触点原有上限内。受力取样与 280 帧连续往返均无面部三角形翻转。中央下巴局部位移低于 0.001 像素，两侧下颊抬高约 6.7 像素。浏览器画面中按住发顶会下移 35 像素、总宽增加 26 像素。分部位播放器同目录的 face-contact-results.json 和 record-face.mjs 可复核。其他角色、实体压感设备和主观手感待复核。"
+        "status": "杏栗五组部位、14 张图层和 41 个关节可交互。等候时会眨眼、环顾、呼吸，触摸可随时接手",
+        "method": "输入杏栗 948 × 732 趴窗原图。从双虹膜与窗沿估计尺度，按颜色及连通区域拆出头发、脸庞、眼睛、嘴和双手并补齐遮挡。参照白绿区域示意，以双眼中点为轴对称划区。白框覆盖上部发顶，两侧绿框从外眼角延至下颌，耳旁鬓发把接触传给同侧脸颊。起手取左右共有的可见头面轮廓，下巴中央另设小椭圆。摸头时以刘海下缘为压缩支点，两鬓向外展开。沿下颌轮廓布置两侧软组织控制点，从鼠标按住时长或笔压读取力度，再用向内推力和切向滑动驱动蒙皮。网格直接采样原画贴图，两眼分别按触点距离和同处蒙皮深度响应。浏览器在左右揉脸的同一姿势比较接触深度对画面颜色的影响，结果见 browser-results.json 的 depthOnlyRGB。下巴尖刚性绑定，中央受力传给两侧下颊。 待机沿用同一张原画和骨架。视线先落到窗边或窗沿，头部随后稍偏，肩颈呼吸牵动发梢。眨眼时沿眼形合拢睫线并遮住眼白和虹膜。按下头发或脸颊时，从上一帧的身体姿势和眼睑开度过渡到触摸。",
+        "delivery": "交透明图层、骨架、原图对照、三个示范动作、连续揉脸的鼠标实录和 touch-zones.png 判定区截图。verify-zones.mjs 在桌面与窄屏各检查 40 次按下。2,747 对采样点的起手边界镜像一致，1,144 个左右揉脸区采样均带动同侧软组织。每侧七个软组织关节。1,539 组受力取样中眼部收缩峰值约 23%，均在各触点原有上限内。受力取样与 280 帧连续往返均无面部三角形翻转。中央下巴局部位移低于 0.001 像素，两侧下颊抬高约 6.7 像素。浏览器画面中按住发顶会下移 35 像素、总宽增加 26 像素。分部位播放器同目录的 face-contact-results.json 和 record-face.mjs 可复核。 待机录像保留 12 秒、300 帧。16,114 个不透明手部像素和窗沿区域在采样中保持固定。33.6 秒动作分成两套注视与眨眼节奏，完整周期的 1,056 个姿势中，头发、脸、眼和双手网格均无翻转。从闭眼帧接手时姿势顶点的首帧位移为 0。iPhone 17 Pro 模拟器已通过默认待机、关闭静止和重新开启的界面测试。其他角色、实体压感设备和主观手感待复核。"
       },
       {
         "title": "04D 从蓝鲸三视图制作全身 VTuber",
@@ -78,6 +78,8 @@
     "sources": [
       {"label": "杏栗分部位拆图与绑定 · 04C2 制作步骤", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/route/#step-04C2"},
       {"label": "第 04C2 步 · 在线试摸杏栗的头发、脸颊和下巴", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/parts/index.html"},
+      {"label": "第 04C2 步 · 趴窗待机原速录像", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/parts/idle.mp4"},
+      {"label": "第 04C2 步 · 待机与触摸接手的实帧验收", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/parts/idle-results.json"},
       {"label": "第 04C2 步 · 连续揉脸与摸下巴实录", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/parts/face-sweep.mp4"},
       {"label": "第 04C2 步 · 触点、下颌与眼部受力基准", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/parts/face-contact-results.json"},
       {"label": "第 04C2 步 · 示范动作网格与指腹固定基准", "url": "https://doyoulikelin-wq.github.io/Luis/development-paths/window-animation/skeletal-player/parts/verification.json"},

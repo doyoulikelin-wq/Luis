@@ -46,6 +46,7 @@
               ><button data-action="head" aria-pressed="false">摸头</button>
               <button data-action="left" aria-pressed="false">揉左脸</button
               ><button data-action="right" aria-pressed="false">揉右脸</button>
+              <button id="interact" type="button" hidden>返回互动</button>
             </div>
           </fieldset>
           <fieldset>
@@ -59,6 +60,10 @@
               ><button data-view="hands" aria-pressed="false">双手</button>
             </div>
           </fieldset>
+          <div class="idle-setting">
+            <label class="check"><input id="idle" type="checkbox" checked disabled />待机动作</label>
+            <small id="idle-reduced" hidden>系统已开启减弱动态效果</small>
+          </div>
           <label class="check"><input id="bones" type="checkbox" />显示部位骨骼</label
           ><label class="check"><input id="point" type="checkbox" checked />显示触点</label>
           <label class="check"><input id="zones" type="checkbox" />显示判定区</label>

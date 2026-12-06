@@ -130,6 +130,48 @@ final class PlayerUITests: XCTestCase {
         }
     }
 
+    func testPartsPortraitIdlesAndCanHoldStill() throws {
+        app.launch()
+        let web = app.webViews.firstMatch
+        let link = web.links["用鼠标沿脸颊揉到下巴，查看分部位骨骼"]
+        XCTAssertTrue(link.waitForExistence(timeout: 30))
+        link.tap()
+        let portrait = element("杏栗分层动画")
+        let toggle = element("待机动作")
+        XCTAssertTrue(toggle.waitForExistence(timeout: 20))
+
+        func scrollTo(_ target: XCUIElement, below: Bool) {
+            // The portrait owns drag gestures. Scroll in the page margin.
+            for _ in 0..<6 where !target.isHittable {
+                let start = web.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: below ? 0.90 : 0.24))
+                let end = web.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: below ? 0.24 : 0.90))
+                start.press(forDuration: 0.08, thenDragTo: end)
+            }
+            XCTAssertTrue(target.isHittable)
+        }
+        func portraitMoves() throws -> Bool {
+            scrollTo(portrait, below: false)
+            Thread.sleep(forTimeInterval: 0.6)
+            func pixels() throws -> Data {
+                let data = try XCTUnwrap(portrait.screenshot().image.cgImage?.dataProvider?.data)
+                return data as Data
+            }
+            let first = try pixels()
+            for _ in 0..<8 {
+                Thread.sleep(forTimeInterval: 0.3)
+                if try pixels() != first { return true }
+            }
+            return false
+        }
+        XCTAssertTrue(try portraitMoves(), "The offline portrait should come to life on entry")
+        scrollTo(toggle, below: true)
+        toggle.tap()
+        XCTAssertFalse(try portraitMoves(), "The portrait should settle after idle motion is disabled")
+        scrollTo(toggle, below: true)
+        toggle.tap()
+        XCTAssertTrue(try portraitMoves(), "Idle motion should resume after enabling it")
+    }
+
     func testBundledComparisonPlays() throws {
         launchPlayer()
         waitForGesture("ready")

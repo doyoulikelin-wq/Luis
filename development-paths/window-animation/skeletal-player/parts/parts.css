@@ -132,6 +132,14 @@ legend {
   width: 17px;
   height: 17px;
 }
+.idle-setting {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.idle-setting small {
+  color: #6b5750;
+}
 .links {
   flex-direction: column;
   align-items: flex-start;
